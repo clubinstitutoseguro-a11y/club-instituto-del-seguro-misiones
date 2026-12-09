@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+:root {
+  --navy-deep: #0B1F3A;
+  --blue-inst: #164273;
+  --blue-nautical: #2563A6;
+  --green-club: #1F6E43;
+  --surface-white: #FFFFFF;
+  --surface-light: #F4F6F9;
+  --border-subtle: #DCE3EC;
+  --ink-primary: #132238;
+  --ink-secondary: #475569;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--surface-white);
+  color: var(--ink-primary);
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-heading {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+
+/* Custom scrollbar for technical viewer */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
