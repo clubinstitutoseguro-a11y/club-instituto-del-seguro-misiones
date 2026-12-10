@@ -11,7 +11,13 @@ export const metadata: Metadata = {
 
 export const dynamic = 'force-dynamic';
 
-const EXPLANATION_BLOCKS = [
+const EXPLANATION_BLOCKS: Array<{
+  number: string;
+  title: string;
+  image?: string;
+  caption?: string;
+  text: string;
+}> = [
   {
     number: '01',
     title: 'Vista general y distribución de la infraestructura',
@@ -29,15 +35,11 @@ const EXPLANATION_BLOCKS = [
   {
     number: '03',
     title: 'Vista frontal',
-    image: '/images/muelle/render-muelle-2.png',
-    caption: 'Composición exterior frontal conceptual hacia el entorno ribereño.',
     text: 'Presenta la fachada principal del edificio gastronómico, su acceso franco desde la plataforma, amplios cerramientos vidriados para iluminación natural y relación directa con la terraza.',
   },
   {
     number: '04',
     title: 'Vista lateral',
-    image: '/images/muelle/render-muelle-3.png',
-    caption: 'Configuración longitudinal del edificio y vinculación con el muelle.',
     text: 'Muestra el desarrollo longitudinal de la edificación en relación con la cota de la plataforma principal, las galerías semicubiertas y la continuidad hacia las pasarelas náuticas.',
   },
   {
@@ -50,8 +52,8 @@ const EXPLANATION_BLOCKS = [
   {
     number: '06',
     title: 'Distribución de amarres',
-    image: '/images/planos/plano-conceptual-amarres.png',
-    caption: 'Esquema de sectores de amarre según eslora prevista.',
+    image: '/images/muelle/vista-aerea-100x40.jpg',
+    caption: 'Vista aérea conceptual — Disposición de sectores de amarre y pasarelas.',
     text: 'Define cuatro categorías de amarre diferenciadas en el esquema conceptual base: Amarra 1 (21 m, embarcación grande), Amarra 2 (8 m, embarcación pequeña), Amarra 3 (8 m, embarcación mediana) y Amarra 4 (6 m, embarcación compacta).',
   },
 ];
@@ -150,27 +152,45 @@ export default function PlanosPage() {
                 key={block.number}
                 className="grid gap-8 rounded-xl border border-slate-200 bg-[#F4F6F9] p-6 sm:p-8 lg:grid-cols-12 lg:items-center"
               >
-                <div className={`lg:col-span-7 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
-                  <div className="overflow-hidden rounded-lg border border-slate-200 bg-[#0B1F3A]">
-                    <img
-                      src={block.image}
-                      alt={block.title}
-                      loading="lazy"
-                      className="aspect-[16/10] w-full object-contain"
-                    />
-                  </div>
-                  <p className="mt-2 text-xs text-slate-500">{block.caption}</p>
-                </div>
+                {block.image ? (
+                  <>
+                    <div className={`lg:col-span-7 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
+                      <div className="overflow-hidden rounded-lg border border-slate-200 bg-[#0B1F3A]">
+                        <img
+                          src={block.image}
+                          alt={block.title}
+                          loading="lazy"
+                          className="aspect-[16/10] w-full object-contain"
+                        />
+                      </div>
+                      {block.caption && (
+                        <p className="mt-2 text-xs text-slate-500">{block.caption}</p>
+                      )}
+                    </div>
 
-                <div className={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
-                  <span className="font-mono text-xs font-bold text-[#1F6E43]">
-                    BLOQUE {block.number}
-                  </span>
-                  <h3 className="font-heading mt-2 text-2xl font-bold text-[#0B1F3A]">
-                    {block.title}
-                  </h3>
-                  <p className="mt-3 text-base leading-relaxed text-slate-600">{block.text}</p>
-                </div>
+                    <div className={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
+                      <span className="font-mono text-xs font-bold text-[#1F6E43]">
+                        BLOQUE {block.number}
+                      </span>
+                      <h3 className="font-heading mt-2 text-2xl font-bold text-[#0B1F3A]">
+                        {block.title}
+                      </h3>
+                      <p className="mt-3 text-base leading-relaxed text-slate-600">{block.text}</p>
+                    </div>
+                  </>
+                ) : (
+                  <div className="lg:col-span-12">
+                    <span className="font-mono text-xs font-bold text-[#1F6E43]">
+                      BLOQUE {block.number}
+                    </span>
+                    <h3 className="font-heading mt-2 text-2xl font-bold text-[#0B1F3A]">
+                      {block.title}
+                    </h3>
+                    <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
+                      {block.text}
+                    </p>
+                  </div>
+                )}
               </article>
             ))}
           </div>

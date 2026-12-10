@@ -217,16 +217,6 @@ export function ensureSeeded(): void {
         dimensions_note: 'Módulo 1 Bar/Restaurante: 400 m² aprox. Módulos 2 a 5: 300 m² aprox. c/u.',
         sort_order: 3,
       },
-      {
-        title: 'Esquema Conceptual Base — 4 Sectores de Amarre',
-        subtitle: 'Esquema preliminar de sectores de amarre diferenciados y plataforma de acceso',
-        description:
-          'Esquema conceptual inicial con plataforma principal de circulación, área gastronómica base (12 m × 10 m) con terraza y cuatro sectores de amarre previstos para embarcaciones de distintas esloras (21 m, 8 m, 8 m y 6 m).',
-        category: 'Esquema de Amarres',
-        image_url: '/images/planos/plano-conceptual-amarres.png',
-        dimensions_note: 'Amarra 1: 21 m | Amarra 2: 8 m | Amarra 3: 8 m | Amarra 4: 6 m | Área gastronómica: 12 m × 10 m.',
-        sort_order: 4,
-      },
     ];
 
     const stmt = db.prepare(
