@@ -9,3 +9,4 @@ public/uploads/
 *.db-shm
 *.db-wal
 .vercel
+*.tsbuildinfo
