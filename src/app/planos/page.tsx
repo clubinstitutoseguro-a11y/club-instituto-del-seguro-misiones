@@ -217,16 +217,18 @@ export default function PlanosPage() {
                 eventual ejecución.
               </p>
 
-              <div className="mt-6 rounded-lg border border-amber-300 bg-amber-50 p-5 text-xs leading-relaxed text-amber-950">
+              <div className="mt-6 rounded-lg border border-emerald-200 bg-emerald-50/70 p-5 text-xs leading-relaxed text-[#0B1F3A]">
                 <div className="flex items-start gap-2.5">
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#1F6E43]" />
                   <div>
-                    <p className="font-bold uppercase tracking-wider">Alcance preliminar</p>
-                    <p className="mt-1">
-                      A la fecha de esta publicación, no se incorporan cálculos estructurales,
-                      estudios batimétricos, estudios hidráulicos, permisos ni certificaciones de
-                      obra. Toda la documentación gráfica exhibida reviste carácter conceptual y
-                      preliminar.
+                    <p className="font-bold uppercase tracking-wider text-[#1F6E43]">
+                      Etapa de planificación y desarrollo
+                    </p>
+                    <p className="mt-1 text-slate-700">
+                      La documentación exhibida presenta el diseño conceptual y la organización
+                      arquitectónica del conjunto, estableciendo las bases para avanzar hacia el
+                      proyecto ejecutivo, los estudios hidráulicos, batimétricos y de suelo, y las
+                      instancias de ingeniería y aprobación correspondientes.
                     </p>
                   </div>
                 </div>
@@ -251,8 +253,8 @@ export default function PlanosPage() {
                     className="flex items-center justify-between rounded-md border border-dashed border-slate-300 bg-slate-50 px-3.5 py-2.5 text-xs"
                   >
                     <span className="font-medium text-slate-700">{doc}</span>
-                    <span className="rounded bg-slate-200 px-2 py-0.5 text-[10px] font-semibold uppercase text-slate-600">
-                      Pendiente
+                    <span className="rounded bg-[#164273]/10 px-2 py-0.5 text-[10px] font-semibold uppercase text-[#164273]">
+                      Próxima etapa
                     </span>
                   </div>
                 ))}

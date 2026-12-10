@@ -44,13 +44,13 @@ export default function PrivacidadPage() {
 
           <section id="condiciones">
             <h2 className="font-heading text-lg font-bold text-[#0B1F3A]">
-              3. Condiciones de uso y carácter conceptual de los proyectos
+              3. Condiciones de uso y alcance del anteproyecto
             </h2>
             <p className="mt-2">
               Los planos, dimensiones, renders y descripciones del proyecto de muelle fluvial y sus
-              áreas gastronómicas o náuticas tienen carácter preliminar y conceptual. No
-              constituyen una obra aprobada, construida ni certificada, ni implican una oferta
-              pública de inversión ni garantía de rentabilidad.
+              áreas gastronómicas o náuticas presentan la visión conceptual y el anteproyecto
+              arquitectónico de desarrollo del Club, sujetos a su evolución técnica y evaluación
+              institucional.
             </p>
           </section>
         </div>

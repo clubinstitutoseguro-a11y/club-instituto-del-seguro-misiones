@@ -97,8 +97,8 @@ export default function ProyectoMuellePage() {
                   <strong>Representación visual conceptual:</strong> integración de cuatro sectores de
                   amarre, pasarela longitudinal y parque ribereño.
                 </span>
-                <span className="rounded bg-amber-50 px-2.5 py-1 font-semibold text-amber-800">
-                  Documentación preliminar no construida
+                <span className="rounded bg-emerald-50 px-2.5 py-1 font-semibold text-[#1F6E43]">
+                  Anteproyecto conceptual
                 </span>
               </div>
             </div>
