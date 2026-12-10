@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { AlertCircle, Compass, FileText, Ruler } from 'lucide-react';
 import { getBlueprints } from '@/lib/content';
 import { BlueprintViewer } from '@/components/BlueprintViewer';
+import { Reveal } from '@/components/Reveal';
 
 export const metadata: Metadata = {
   title: 'Planos y Diseño Técnico',
@@ -84,14 +85,14 @@ export default function PlanosPage() {
       {/* Header estilo estudio técnico */}
       <section className="border-b border-slate-200 bg-[#0B1F3A] py-16 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">
+          <div className="animate-fade-up flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">
             <Ruler className="h-4 w-4" />
             <span>Documentación Gráfica y Arquitectura</span>
           </div>
-          <h1 className="font-heading mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
+          <h1 className="font-heading animate-fade-up-delay-1 mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
             Planos, distribución y diseño del proyecto
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300">
+          <p className="animate-fade-up-delay-2 mt-4 max-w-2xl text-base leading-relaxed text-slate-300">
             Conocé cómo se organiza la infraestructura propuesta.
           </p>
         </div>
@@ -148,50 +149,51 @@ export default function PlanosPage() {
 
           <div className="mt-12 space-y-14">
             {EXPLANATION_BLOCKS.map((block, idx) => (
-              <article
-                key={block.number}
-                className="grid gap-8 rounded-xl border border-slate-200 bg-[#F4F6F9] p-6 sm:p-8 lg:grid-cols-12 lg:items-center"
-              >
-                {block.image ? (
-                  <>
-                    <div className={`lg:col-span-7 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
-                      <div className="overflow-hidden rounded-lg border border-slate-200 bg-[#0B1F3A]">
-                        <img
-                          src={block.image}
-                          alt={block.title}
-                          loading="lazy"
-                          className="aspect-[16/10] w-full object-contain"
-                        />
+              <Reveal key={block.number} delayMs={idx * 60}>
+                <article
+                  className="grid gap-8 rounded-xl border border-slate-200 bg-[#F4F6F9] p-6 shadow-xs transition-all duration-300 hover:shadow-md sm:p-8 lg:grid-cols-12 lg:items-center"
+                >
+                  {block.image ? (
+                    <>
+                      <div className={`group lg:col-span-7 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
+                        <div className="overflow-hidden rounded-lg border border-slate-200 bg-[#0B1F3A]">
+                          <img
+                            src={block.image}
+                            alt={block.title}
+                            loading="lazy"
+                            className="aspect-[16/10] w-full object-contain transition-transform duration-500 group-hover:scale-103"
+                          />
+                        </div>
+                        {block.caption && (
+                          <p className="mt-2 text-xs text-slate-500">{block.caption}</p>
+                        )}
                       </div>
-                      {block.caption && (
-                        <p className="mt-2 text-xs text-slate-500">{block.caption}</p>
-                      )}
-                    </div>
 
-                    <div className={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
+                      <div className={`lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
+                        <span className="font-mono text-xs font-bold text-[#1F6E43]">
+                          BLOQUE {block.number}
+                        </span>
+                        <h3 className="font-heading mt-2 text-2xl font-bold text-[#0B1F3A]">
+                          {block.title}
+                        </h3>
+                        <p className="mt-3 text-base leading-relaxed text-slate-600">{block.text}</p>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="lg:col-span-12">
                       <span className="font-mono text-xs font-bold text-[#1F6E43]">
                         BLOQUE {block.number}
                       </span>
                       <h3 className="font-heading mt-2 text-2xl font-bold text-[#0B1F3A]">
                         {block.title}
                       </h3>
-                      <p className="mt-3 text-base leading-relaxed text-slate-600">{block.text}</p>
+                      <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
+                        {block.text}
+                      </p>
                     </div>
-                  </>
-                ) : (
-                  <div className="lg:col-span-12">
-                    <span className="font-mono text-xs font-bold text-[#1F6E43]">
-                      BLOQUE {block.number}
-                    </span>
-                    <h3 className="font-heading mt-2 text-2xl font-bold text-[#0B1F3A]">
-                      {block.title}
-                    </h3>
-                    <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600">
-                      {block.text}
-                    </p>
-                  </div>
-                )}
-              </article>
+                  )}
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>

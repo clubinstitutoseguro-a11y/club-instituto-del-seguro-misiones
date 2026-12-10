@@ -27,7 +27,7 @@ export function ensureSeeded(): void {
     legal_status: 'Asociación civil sin fines de lucro',
     legal_domicile: 'Jurisdicción de Posadas, provincia de Misiones, Argentina',
     logo_url: '/images/logo/logo-club.jpg',
-    hero_image_url: '/images/muelle/hero-muelle.jpg',
+    hero_image_url: '/images/muelle/muelle-atardecer-panoramico.jpg',
     hero_eyebrow: 'CLUB INSTITUTO DEL SEGURO – MISIONES',
     hero_title: 'Un espacio para compartir. Una visión para crecer.',
     hero_subtitle: 'Tradición institucional, desarrollo de infraestructura y nuevas oportunidades junto al río.',

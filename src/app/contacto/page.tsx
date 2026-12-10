@@ -27,13 +27,13 @@ export default function ContactoPage() {
     <div>
       <section className="bg-[#0B1F3A] py-16 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">
+          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">
             Atención Institucional
           </p>
-          <h1 className="font-heading mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
+          <h1 className="font-heading animate-fade-up-delay-1 mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
             Contactate con el Club
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300">
+          <p className="animate-fade-up-delay-2 mt-4 max-w-2xl text-base leading-relaxed text-slate-300">
             Posadas, provincia de Misiones, Argentina. Canal directo para consultas institucionales,
             proyecto del muelle y oportunidades de participación.
           </p>

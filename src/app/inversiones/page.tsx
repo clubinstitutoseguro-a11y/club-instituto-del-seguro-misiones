@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Anchor, Building2, FileCheck2, Handshake, HardHat, ShieldAlert } from 'lucide-react';
 import { InvestorFormModal } from '@/components/InvestorFormModal';
+import { Reveal } from '@/components/Reveal';
 
 export const metadata: Metadata = {
   title: 'Inversiones y Oportunidades',
@@ -72,13 +73,13 @@ export default function InversionesPage() {
       {/* Header Corporativo */}
       <section className="bg-[#0B1F3A] py-16 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">
+          <p className="animate-fade-up text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">
             Desarrollo Económico e Infraestructura
           </p>
-          <h1 className="font-heading mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
+          <h1 className="font-heading animate-fade-up-delay-1 mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
             Oportunidades de inversión
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          <p className="animate-fade-up-delay-2 mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
             Participación en el desarrollo de infraestructura y servicios.
           </p>
         </div>
@@ -87,45 +88,56 @@ export default function InversionesPage() {
       {/* Introducción */}
       <section className="border-b border-slate-200 bg-white py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <h2 className="font-heading text-2xl font-bold text-[#0B1F3A] sm:text-3xl">
-              Unidades de desarrollo económico del proyecto
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-600">
-              El proyecto contempla distintos componentes de infraestructura y servicios que pueden
-              analizarse de forma modular o conjunta como unidades de desarrollo económico, bajo
-              criterios de seriedad técnica, transparencia institucional y encuadre jurídico
-              apropiado.
-            </p>
-          </div>
+          <Reveal>
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-6">
+                <h2 className="font-heading text-2xl font-bold text-[#0B1F3A] sm:text-3xl">
+                  Unidades de desarrollo económico del proyecto
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-slate-600">
+                  El proyecto contempla distintos componentes de infraestructura y servicios que
+                  pueden analizarse de forma modular o conjunta como unidades de desarrollo
+                  económico, bajo criterios de seriedad técnica, transparencia institucional y
+                  encuadre jurídico apropiado.
+                </p>
+              </div>
+              <div className="group overflow-hidden rounded-xl border border-slate-200 bg-[#0B1F3A] shadow-sm lg:col-span-6">
+                <img
+                  src="/images/muelle/muelle-aerea-frontal.jpg"
+                  alt="Vista aérea conceptual del frente fluvial y sectores de amarre"
+                  loading="lazy"
+                  className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-103"
+                />
+              </div>
+            </div>
+          </Reveal>
 
           <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {DEVELOPMENT_AREAS.map((area) => {
+            {DEVELOPMENT_AREAS.map((area, idx) => {
               const Icon = area.icon;
               return (
-                <article
-                  key={area.code}
-                  className="rounded-xl border border-slate-200 bg-[#F4F6F9] p-7"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded bg-[#0B1F3A] text-sm font-bold text-white">
-                      {area.code}
-                    </span>
-                    <Icon className="h-6 w-6 text-[#164273]" />
-                  </div>
-                  <h3 className="font-heading mt-4 text-xl font-bold text-[#0B1F3A]">
-                    {area.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{area.intro}</p>
-                  <ul className="mt-4 space-y-2 border-t border-slate-200 pt-4 text-sm text-slate-700">
-                    {area.items.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1F6E43]" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
+                <Reveal key={area.code} delayMs={idx * 90}>
+                  <article className="h-full rounded-xl border border-slate-200 bg-[#F4F6F9] p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                    <div className="flex items-center justify-between">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded bg-[#0B1F3A] text-sm font-bold text-white">
+                        {area.code}
+                      </span>
+                      <Icon className="h-6 w-6 text-[#164273]" />
+                    </div>
+                    <h3 className="font-heading mt-4 text-xl font-bold text-[#0B1F3A]">
+                      {area.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{area.intro}</p>
+                    <ul className="mt-4 space-y-2 border-t border-slate-200 pt-4 text-sm text-slate-700">
+                      {area.items.map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1F6E43]" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                </Reveal>
               );
             })}
           </div>
